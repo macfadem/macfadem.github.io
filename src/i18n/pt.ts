@@ -150,26 +150,13 @@ export const pt = {
       },
       {
         id: 'equipa-tech',
-        widget: 'award',
+        widget: 'none',
         name: 'Equipa Tech',
         kind: 'Hackathon Potência Tech + iFood · 2023',
         award: '2º lugar no hackathon',
-        sub: 'Plataforma de empréstimo de notebooks, tablets, celulares e chips de internet para quem quer estudar online e não tem o equipamento.',
-        media: {
-          video: '',
-          image: '/media/educa.webp',
-          alt: 'Página inicial do Equipa Tech, com a chamada para solicitar um computador para estudar.',
-          caption: 'A página inicial do projeto.',
-        },
-        problem:
-          'Quem não tem computador nem internet fica de fora dos cursos online. A proposta do time foi emprestar o equipamento para essas pessoas estudarem.',
-        decisions: [
-          'Front-end em Angular, feito em equipe durante o hackathon.',
-          'A chamada principal leva direto ao pedido de equipamento; doação e parceiros têm páginas próprias.',
-        ],
-        stack: 'Angular · TypeScript · Bootstrap',
+        sub: 'Plataforma de empréstimo de notebooks, tablets, celulares e chips de internet para quem quer estudar online e não tem o equipamento. Fiz o front-end em Angular, em equipe.',
+        compact: true,
         tech: ['Angular', 'TypeScript', 'Bootstrap'],
-        status: '2º lugar no Hackathon Potência Tech + iFood. Código no GitHub.',
         links: [{ label: 'Ver o projeto do hackathon', href: 'https://github.com/macfadem/EducaTech' }],
       },
       {
@@ -220,11 +207,6 @@ export const pt = {
         { k: 'Banco', t: 'A gravação no Postgres é uma transação por arquivo: tudo ou nada, e pode repetir sem duplicar.' },
         { k: 'Site', t: 'O site em Next.js só lê dados públicos. Em quem a pessoa votou fica no aparelho dela.' },
       ],
-    },
-    award: {
-      metric: '2º lugar',
-      metricLabel: 'no Hackathon Potência Tech + iFood',
-      text: 'Projeto em equipe. Fiz o front-end em Angular: as páginas de início, sobre, parceiros e doação, com o pedido de equipamento em destaque na abertura.',
     },
     xray: {
       metric: '94,4%',

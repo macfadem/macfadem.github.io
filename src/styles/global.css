@@ -219,6 +219,13 @@ h2 {
   scroll-margin-top: 16px;
 }
 
+.project-compact {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'head'
+    'link';
+}
+
 .project-head {
   grid-area: head;
   max-width: 46em;
@@ -348,16 +355,13 @@ h2 {
 }
 
 /* Estudo de visão computacional */
-.w-xray .widget,
-.w-award .widget {
+.w-xray .widget {
   background: var(--ink);
   color: var(--on-ink);
 }
 
 .w-xray .widget .tag,
-.w-xray .small,
-.w-award .widget .tag,
-.w-award .small {
+.w-xray .small {
   color: var(--on-ink-2);
 }
 

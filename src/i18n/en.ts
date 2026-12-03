@@ -152,26 +152,13 @@ export const en: Dict = {
       },
       {
         id: 'equipa-tech',
-        widget: 'award',
+        widget: 'none',
         name: 'Equipa Tech',
         kind: 'Potência Tech + iFood hackathon · 2023',
         award: '2nd place at the hackathon',
-        sub: 'A platform that lends laptops, tablets, phones and internet chips to people who want to study online but don’t have the equipment.',
-        media: {
-          video: '',
-          image: '/media/educa.webp',
-          alt: 'Equipa Tech home page, with the call to request a computer for studying.',
-          caption: 'The project’s home page.',
-        },
-        problem:
-          'People without a computer or internet are left out of online courses. The team’s idea was to lend them the equipment so they can study.',
-        decisions: [
-          'Front end in Angular, built as a team during the hackathon.',
-          'The main call to action goes straight to the equipment request; donations and partners have their own pages.',
-        ],
-        stack: 'Angular · TypeScript · Bootstrap',
+        sub: 'A platform that lends laptops, tablets, phones and internet chips to people who want to study online but don’t have the equipment. I built the front end in Angular, as part of a team.',
+        compact: true,
         tech: ['Angular', 'TypeScript', 'Bootstrap'],
-        status: '2nd place at the Potência Tech + iFood hackathon. Code on GitHub.',
         links: [{ label: 'Explore the hackathon project', href: 'https://github.com/macfadem/EducaTech' }],
       },
       {
@@ -222,11 +209,6 @@ export const en: Dict = {
         { k: 'Store', t: 'Writes to Postgres are one transaction per file: all or nothing, and safe to repeat without duplicates.' },
         { k: 'Site', t: 'The Next.js site only reads public data. Who a person voted for stays on their own device.' },
       ],
-    },
-    award: {
-      metric: '2nd place',
-      metricLabel: 'at the Potência Tech + iFood hackathon',
-      text: 'A team project. I built the front end in Angular: the home, about, partners and donation pages, with the equipment request front and center.',
     },
     xray: {
       metric: '94.4%',

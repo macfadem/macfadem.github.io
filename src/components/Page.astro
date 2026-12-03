@@ -72,7 +72,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
       <div class="projects">
         {
           P.main.map((p) => (
-            <article class={`project w-${p.widget}`} id={p.id}>
+            <article class={`project w-${p.widget}${p.compact ? ' project-compact' : ''}`} id={p.id}>
               <header class="project-head">
                 <p class="tag">
                   {p.kind}
@@ -81,6 +81,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
                 <h3>{p.name}</h3>
                 <p class="sub">{p.sub}</p>
               </header>
+              {!p.compact && (<>
 
               {p.embed ? (
                 <div class="media embed" data-embed>
@@ -121,7 +122,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
               )}
 
               <div class="widget">
-                <p class="tag">{p.widget === 'xray' || p.widget === 'award' ? L.result : L.tryIt}</p>
+                <p class="tag">{p.widget === 'xray' ? L.result : L.tryIt}</p>
                 {(p.widget === 'asc' || p.widget === 'moo') && (
                   <div data-steps>
                     <h4>{P[p.widget].title}</h4>
@@ -156,15 +157,6 @@ const EMAIL = 'k_macfadem@hotmail.com';
                     </ul>
                     <p>{P.xray.split}</p>
                     <p class="evaluation-note">{P.xray.errors}</p>
-                  </div>
-                )}
-                {p.widget === 'award' && (
-                  <div class="xray">
-                    <div class="xray-metric">
-                      <span class="big">{P.award.metric}</span>
-                      <span class="small">{P.award.metricLabel}</span>
-                    </div>
-                    <p>{P.award.text}</p>
                   </div>
                 )}
                 {p.widget === 'cofrinho' && (
@@ -228,6 +220,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
                   </div>
                 </dl>
               </details>
+              </>)}
               <div class="tile-foot">
                 <div class="tile-links">
                   {p.links.map((l) => (
