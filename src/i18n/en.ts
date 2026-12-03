@@ -93,8 +93,8 @@ export const en: Dict = {
         media: {
           video: '/media/asc.mp4',
           image: '/media/asc.webp',
-          alt: 'Browsing the site: the list of states, the representatives of Minas Gerais and a senator’s page with their votes.',
-          caption: 'The site running, with sample data (fictional names and votes).',
+          alt: 'Browsing the live site: the home page, the list of states, the representatives of Minas Gerais, Congress votes and one vote’s result by party.',
+          caption: 'The live site, with real data from the Chamber and the Senate.',
         },
         problem:
           'After an election, almost nobody knows what their candidate did. The data is public but scattered across the Chamber, the Senate and the electoral court, in different formats.',
@@ -104,9 +104,12 @@ export const en: Dict = {
           'Privacy by design: the voter’s list stays on their device; the server stores public data only.',
           'Development driven with AI agents (Claude Code): each task becomes a branch and a pull request that I review and merge.',
         ],
-        stack: 'TypeScript · Next.js · PostgreSQL (Supabase, with RLS) · GitHub Actions · 24 test files',
-        status: 'In progress, open source (MIT). The collection pipeline is done and checked against real data.',
-        links: [{ label: 'Explore the data collection code', href: 'https://github.com/macfadem/acompanhe-seu-candidato/tree/main/packages/pipeline' }],
+        stack: 'TypeScript · Next.js · PostgreSQL (Supabase, with RLS) · GitHub Actions · 29 test files',
+        status: 'Live with real data, in a testing phase. Official launch planned for February 2027. Open source (MIT).',
+        links: [
+          { label: 'Open the site', href: 'https://acompanhe-seu-candidato.vercel.app/' },
+          { label: 'Explore the data collection code', href: 'https://github.com/macfadem/acompanhe-seu-candidato/tree/main/packages/pipeline' },
+        ],
       },
       {
         id: 'raio-x',

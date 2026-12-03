@@ -91,8 +91,8 @@ export const pt = {
         media: {
           video: '/media/asc.mp4',
           image: '/media/asc.webp',
-          alt: 'Navegação pelo site: lista de estados, parlamentares de Minas Gerais e a página de um senador com seus votos.',
-          caption: 'O site em funcionamento, com dados de exemplo (nomes e votos fictícios).',
+          alt: 'Navegação pelo site no ar: página inicial, lista de estados, parlamentares de Minas Gerais, votações do Congresso e o placar de uma votação por partido.',
+          caption: 'O site no ar, com dados reais da Câmara e do Senado.',
         },
         problem:
           'Depois da eleição, quase ninguém sabe o que seu candidato fez. Os dados são públicos, mas estão espalhados entre Câmara, Senado e TSE, em formatos diferentes.',
@@ -102,9 +102,12 @@ export const pt = {
           'Privacidade por desenho: a colinha do eleitor fica só no aparelho; o servidor guarda apenas dados públicos.',
           'Desenvolvimento conduzido com agentes de IA (Claude Code): cada tarefa vira branch e pull request, e eu reviso e junto.',
         ],
-        stack: 'TypeScript · Next.js · PostgreSQL (Supabase, com RLS) · GitHub Actions · 24 arquivos de teste',
-        status: 'Em construção, com código aberto (MIT). Pipeline de coleta pronto e conferido com dados reais.',
-        links: [{ label: 'Ver o código da coleta', href: 'https://github.com/macfadem/acompanhe-seu-candidato/tree/main/packages/pipeline' }],
+        stack: 'TypeScript · Next.js · PostgreSQL (Supabase, com RLS) · GitHub Actions · 29 arquivos de teste',
+        status: 'No ar com dados reais, em fase de testes. Lançamento oficial previsto para fevereiro de 2027. Código aberto (MIT).',
+        links: [
+          { label: 'Abrir o site', href: 'https://acompanhe-seu-candidato.vercel.app/' },
+          { label: 'Ver o código da coleta', href: 'https://github.com/macfadem/acompanhe-seu-candidato/tree/main/packages/pipeline' },
+        ],
       },
       {
         id: 'raio-x',
