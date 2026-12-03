@@ -246,10 +246,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </div>
                 </dl>
               </details>
-              <div class="tile-links">
-                {p.links.map((l) => (
-                  <a class="tile-link" href={l.href}>{l.label} ↗</a>
-                ))}
+              <div class="tile-foot">
+                <div class="tile-links">
+                  {p.links.map((l) => (
+                    <a class="tile-link" href={l.href}>{l.label} ↗</a>
+                  ))}
+                </div>
+                <ul class="tech" aria-label={L.tech}>
+                  {p.tech.map((t) => <li>{t}</li>)}
+                </ul>
               </div>
             </article>
           ))
@@ -274,7 +279,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
               {p.award && <p class="award">{p.award}</p>}
               <h4>{p.name}</h4>
               <p>{p.body}</p>
-              <a class="tile-link" href={p.link.href} rel="noopener">{p.link.label} ↗</a>
+              <div class="tile-foot">
+                <a class="tile-link" href={p.link.href} rel="noopener">{p.link.label} ↗</a>
+                <ul class="tech" aria-label={L.tech}>
+                  {p.tech.map((t) => <li>{t}</li>)}
+                </ul>
+              </div>
             </article>
           ))
         }

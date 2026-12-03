@@ -572,8 +572,37 @@ h2 {
   padding: 10px 0 2px;
 }
 
-.tile-links {
+.tile-foot {
   grid-area: link;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 28px;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tech li {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tile-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
@@ -1142,9 +1171,9 @@ h2 {
   font-size: 15.5px;
 }
 
-.card .tile-link {
+.card .tile-foot {
   margin: auto 6px 0;
-  padding-top: 18px;
+  padding-top: 8px;
 }
 
 /* Experiência */
