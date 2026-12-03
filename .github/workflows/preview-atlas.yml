@@ -1,0 +1,28 @@
+name: Validar prévia do portfólio
+on:
+  push:
+    branches: ['design/atlas-de-intensidade']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Conferir páginas e figuras
+        run: |
+          test -s dist/index.html
+          test -s dist/en/index.html
+          test -s dist/media/relief.webp
+          test -s dist/media/pixels.webp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-preview
+          path: dist/
+          retention-days: 3
