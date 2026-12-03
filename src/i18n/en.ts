@@ -24,8 +24,17 @@ export const en: Dict = {
     relief: "Relief",
     pixels: "Pixels",
     art: "Pixel intensity",
+    project: {
+      kind: 'Project · computer vision',
+      name: 'Chest X-ray CNN',
+      facts: [
+        { k: 'Validation accuracy', v: '94.4%' },
+        { k: 'Classes', v: 'COVID-19, viral pneumonia and normal' },
+        { k: 'Built with', v: 'Python · TensorFlow' },
+      ],
+    },
     caption: "A radiograph from the computer vision study. In relief view, height represents the brightness of each point.",
-    study: "Explore study",
+    study: "See the project",
     index: "Project index",
   },
   projects: {
@@ -142,6 +151,30 @@ export const en: Dict = {
         links: [{ label: 'Try the editing panel', href: 'https://mooluscos-filmes.vercel.app/admin/' }],
       },
       {
+        id: 'equipa-tech',
+        widget: 'award',
+        name: 'Equipa Tech',
+        kind: 'Potência Tech + iFood hackathon · 2023',
+        award: '2nd place at the hackathon',
+        sub: 'A platform that lends laptops, tablets, phones and internet chips to people who want to study online but don’t have the equipment.',
+        media: {
+          video: '',
+          image: '/media/educa.webp',
+          alt: 'Equipa Tech home page, with the call to request a computer for studying.',
+          caption: 'The project’s home page.',
+        },
+        problem:
+          'People without a computer or internet are left out of online courses. The team’s idea was to lend them the equipment so they can study.',
+        decisions: [
+          'Front end in Angular, built as a team during the hackathon.',
+          'The main call to action goes straight to the equipment request; donations and partners have their own pages.',
+        ],
+        stack: 'Angular · TypeScript · Bootstrap',
+        tech: ['Angular', 'TypeScript', 'Bootstrap'],
+        status: '2nd place at the Potência Tech + iFood hackathon. Code on GitHub.',
+        links: [{ label: 'Explore the hackathon project', href: 'https://github.com/macfadem/EducaTech' }],
+      },
+      {
         id: 'cofrinho',
         widget: 'cofrinho',
         name: 'Cofrinho',
@@ -190,6 +223,11 @@ export const en: Dict = {
         { k: 'Site', t: 'The Next.js site only reads public data. Who a person voted for stays on their own device.' },
       ],
     },
+    award: {
+      metric: '2nd place',
+      metricLabel: 'at the Potência Tech + iFood hackathon',
+      text: 'A team project. I built the front end in Angular: the home, about, partners and donation pages, with the equipment request front and center.',
+    },
     xray: {
       metric: '94.4%',
       metricLabel: 'validation accuracy',
@@ -209,30 +247,7 @@ export const en: Dict = {
         { name: 'Monitor', price: 1100 },
       ],
     },
-    small: [
-      {
-        name: 'Reactify',
-        award: '',
-        kind: 'Web app · Spotify API',
-        body: 'Searches songs and builds playlists in the user’s Spotify account. React and Tailwind.',
-        video: '/media/reactify.mp4',
-        image: '/media/reactify.webp',
-        alt: 'Recording of Reactify in use.',
-        tech: ['React', 'JavaScript', 'Tailwind', 'Spotify API'],
-        link: { label: 'Explore the Reactify code', href: 'https://github.com/macfadem/Reactify' },
-      },
-      {
-        name: 'Equipa Tech',
-        kind: 'Potência Tech + iFood hackathon',
-        award: '2nd place at the hackathon',
-        body: 'Front end of a platform that lends laptops and tablets to people who want to study online. Angular, built as a team.',
-        video: '',
-        image: '/media/educa.webp',
-        alt: 'Equipa Tech home page, with the call to request a computer for studying.',
-        tech: ['Angular', 'TypeScript', 'Bootstrap'],
-        link: { label: 'Explore the hackathon project', href: 'https://github.com/macfadem/EducaTech' },
-      },
-    ],
+    small: [],
   },
   experience: {
     kicker: 'Experience',

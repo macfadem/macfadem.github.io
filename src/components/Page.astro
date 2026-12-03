@@ -38,9 +38,12 @@ const EMAIL = 'k_macfadem@hotmail.com';
             <a class="cv-link" href={t.cv}>{t.hero.cta2}</a>
           </div>
         </div>
-        <figure class="atlas">
+        <figure class="atlas" aria-labelledby="atlas-projeto">
           <div class="atlas-head">
-            <strong>{t.hero.art}</strong>
+            <p class="atlas-title">
+              <span class="atlas-kind">{t.hero.project.kind}</span>
+              <strong id="atlas-projeto">{t.hero.project.name}</strong>
+            </p>
             <fieldset class="view-control">
               <legend class="sr-only">{t.hero.mode}</legend>
               <label><input type="radio" name="atlas-mode" value="relief" checked /><span>{t.hero.relief}</span></label>
@@ -51,15 +54,20 @@ const EMAIL = 'k_macfadem@hotmail.com';
             <img class="terrain" src="/media/relief.webp" width="1400" height="917" alt="" fetchpriority="high" />
             <img class="pixel-plane" src="/media/pixels.webp" width="360" height="360" alt="" />
           </div>
+          <dl class="atlas-facts">
+            {t.hero.project.facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))}
+          </dl>
           <figcaption><span>{t.hero.caption}</span><a href="#raio-x">{t.hero.study}</a></figcaption>
         </figure>
       </div>
     </section>
-    <section id="projetos" class="section wrap">
-      <h2>{P.title}</h2>
-      <nav class="work-index" aria-label={t.hero.index}>
-        {P.main.map((project) => <a href={`#${project.id}`}>{project.name}</a>)}
-      </nav>
+    <section id="projetos" class="section wrap" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos" class="sr-only">{P.title}</h2>
 
       <div class="projects">
         {
@@ -69,6 +77,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
                 <p class="tag">
                   {p.kind}
                 </p>
+                {p.award && <p class="award award-big">{p.award}</p>}
                 <h3>{p.name}</h3>
                 <p class="sub">{p.sub}</p>
               </header>
@@ -112,7 +121,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
               )}
 
               <div class="widget">
-                <p class="tag">{p.widget === 'xray' ? L.result : L.tryIt}</p>
+                <p class="tag">{p.widget === 'xray' || p.widget === 'award' ? L.result : L.tryIt}</p>
                 {(p.widget === 'asc' || p.widget === 'moo') && (
                   <div data-steps>
                     <h4>{P[p.widget].title}</h4>
@@ -147,6 +156,15 @@ const EMAIL = 'k_macfadem@hotmail.com';
                     </ul>
                     <p>{P.xray.split}</p>
                     <p class="evaluation-note">{P.xray.errors}</p>
+                  </div>
+                )}
+                {p.widget === 'award' && (
+                  <div class="xray">
+                    <div class="xray-metric">
+                      <span class="big">{P.award.metric}</span>
+                      <span class="small">{P.award.metricLabel}</span>
+                    </div>
+                    <p>{P.award.text}</p>
                   </div>
                 )}
                 {p.widget === 'cofrinho' && (
@@ -225,8 +243,8 @@ const EMAIL = 'k_macfadem@hotmail.com';
         }
       </div>
 
-      <h3 class="more">{L.more}</h3>
-      <div class="small-grid">
+      {P.small.length > 0 && <h3 class="more">{L.more}</h3>}
+      {P.small.length > 0 && <div class="small-grid">
         {
           P.small.map((p) => (
             <article class="card">
@@ -252,7 +270,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
             </article>
           ))
         }
-      </div>
+      </div>}
     </section>
 
     <section id="experiencia" class="section wrap">
