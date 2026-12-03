@@ -4,8 +4,9 @@
  * - Relevo: cada linha da imagem vira uma faixa 3D cuja altura é o brilho do pixel. Gira com o
  *   mouse (arrastar em qualquer direção), com o dedo (arrastar na horizontal; na vertical a página
  *   continua rolando) e com as setas do teclado. Faixas desenhadas de trás para a frente, cada uma
- *   cobrindo a anterior, para dar volume. Funciona em 360°: troca de linhas para colunas quando a
- *   vista fica de lado.
+ *   cobrindo a anterior, para dar volume. O giro fica numa faixa de ângulos em que a radiografia
+ *   continua de frente para quem olha (até ~40° para cada lado, de 30° a 70° de inclinação): mais
+ *   que isso, as faixas ficam de lado e o desenho se desmancha.
  * - Pixels: a imagem reduzida a 64 × 64, com eixos X e Y, escala de brilho de 0 a 255 e a leitura
  *   do pixel sob o mouse ou o dedo.
  *
@@ -62,18 +63,20 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
 
   // A linha também tem a cor do brilho, para a radiografia continuar legível de cima: pulmões
   // escuros, ossos claros. Cada trecho entre dois pontos cai numa de poucas cores, desenhadas em
-  // lote. Calculado uma vez para as linhas (trecho para a direita) e para as colunas (para baixo).
+  // lote. Calculado uma vez.
   const CORES = ['#4a3cb0', '#6253d8', '#8577f0', '#a99cff', '#cbc2ff', '#efeaff'];
   const tom = (a: number, b: number) => Math.min(CORES.length - 1, Math.floor(((a + b) / 510) ** 1.1 * CORES.length));
   const tomLinha = new Uint8Array(N * N);
-  const tomColuna = new Uint8Array(N * N);
   for (let r = 0; r < N; r++)
     for (let c = 0; c < N; c++) {
       const i = r * N + c;
       if (c < N - 1) tomLinha[i] = tom(v[i]!, v[i + 1]!);
-      if (r < N - 1) tomColuna[i] = tom(v[i]!, v[i + N]!);
     }
 
+  // Limites do giro (radianos).
+  const GIRO = 0.7, INCL_MIN = 0.5, INCL_MAX = 1.2;
+  const limitarGiro = (a: number) => Math.min(GIRO, Math.max(-GIRO, a));
+  const limitarIncl = (a: number) => Math.min(INCL_MAX, Math.max(INCL_MIN, a));
   let yaw = -0.32;
   let pitch = 0.92;
   let velocidade = 0;
@@ -89,12 +92,11 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
   const py = new Float32Array(N * N);
   const bx = new Float32Array(N * N);
   const by = new Float32Array(N * N);
-  const prof = new Float32Array(N * N);
 
   const D = 3.4, foco = 2.6;
 
-  // Quanto o bloco ocupa na tela, no pior giro, para uma dada inclinação: assim ele cabe inteiro
-  // em qualquer ângulo e não muda de tamanho enquanto gira para os lados.
+  // Quanto o bloco ocupa na tela, no pior giro permitido, para uma dada inclinação: assim ele cabe
+  // inteiro em qualquer ângulo e não muda de tamanho enquanto gira para os lados.
   const encaixes = new Map<number, { w: number; h: number; meio: number }>();
   function encaixe(p: number) {
     const chave = Math.round(p * 100);
@@ -102,8 +104,9 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
     if (salvo) return salvo;
     const cp = Math.cos(p), sp = Math.sin(p);
     let w = 0, h = 0, meio = 0;
-    for (let a = 0; a < 72; a++) {
-      const ca = Math.cos((a / 72) * Math.PI * 2), sa = Math.sin((a / 72) * Math.PI * 2);
+    for (let a = 0; a <= 20; a++) {
+      const giro = -GIRO + (a / 20) * 2 * GIRO;
+      const ca = Math.cos(giro), sa = Math.sin(giro);
       let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       for (const x of [-1, 1])
         for (const z of [-1, 1])
@@ -146,7 +149,6 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
         const s = foco / (D - z2);
         px[i] = cx + xr * s * escala;
         py[i] = cyTela - y2 * s * escala;
-        prof[i] = z2;
         // o mesmo ponto no chão (base da faixa)
         const yb = -zr * sp;
         const sb = foco / (D - zr * cp);
@@ -154,20 +156,12 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
         by[i] = cyTela - yb * sb * escala;
       }
     }
-    // Faixas mais perpendiculares à direção do olhar: linhas ou colunas.
-    const porLinha = Math.abs(cy) >= Math.abs(sy);
-    const faixas: { k: number; d: number }[] = [];
-    for (let k = 0; k < N; k++) {
-      const meio = porLinha ? k * N + (N >> 1) : (N >> 1) * N + k;
-      faixas.push({ k, d: prof[meio]! });
-    }
-    faixas.sort((a, b) => a.d - b.d);
-
-    const tons = porLinha ? tomLinha : tomColuna;
+    // As faixas são paralelas e quem olha está sempre do lado de baixo da imagem, então a ordem
+    // exata de trás para a frente é a das linhas: do topo da radiografia para a base.
     ctx.lineWidth = 1;
     ctx.lineCap = 'round';
-    for (const { k } of faixas) {
-      const idx = (j: number) => (porLinha ? k * N + j : j * N + k);
+    for (let k = 0; k < N; k++) {
+      const idx = (j: number) => k * N + j;
       ctx.beginPath();
       ctx.moveTo(px[idx(0)]!, py[idx(0)]!);
       for (let j = 1; j < N; j++) ctx.lineTo(px[idx(j)]!, py[idx(j)]!);
@@ -180,7 +174,7 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
         let aberto = false;
         for (let j = 0; j < N - 1; j++) {
           const i = idx(j);
-          if (tons[i] !== t) {
+          if (tomLinha[i] !== t) {
             aberto = false;
             continue;
           }
@@ -203,8 +197,8 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
       yaw = yaw0 + 0.3 * Math.sin((agora - inicio) / 2600);
       continuar = true;
     } else if (!arrastando && Math.abs(velocidade) > 0.0004) {
-      yaw += velocidade;
-      velocidade *= 0.93;
+      yaw = limitarGiro(yaw + velocidade);
+      velocidade = Math.abs(yaw) >= GIRO ? 0 : velocidade * 0.93;
       continuar = true;
     }
     desenhar();
@@ -235,8 +229,8 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
     ultX = e.clientX;
     ultY = e.clientY;
     velocidade = dx * 0.006;
-    yaw += velocidade;
-    if (tipo !== 'touch') pitch = Math.min(1.25, Math.max(0.12, pitch + dy * 0.006));
+    yaw = limitarGiro(yaw + velocidade);
+    if (tipo !== 'touch') pitch = limitarIncl(pitch + dy * 0.006);
     pedir();
   });
   const soltar = () => {
@@ -253,8 +247,8 @@ function relevo(canvas: HTMLCanvasElement, lado: number, v: Uint8ClampedArray) {
     e.preventDefault();
     mexeu = true;
     velocidade = 0;
-    yaw += m[0];
-    pitch = Math.min(1.25, Math.max(0.12, pitch + m[1]));
+    yaw = limitarGiro(yaw + m[0]);
+    pitch = limitarIncl(pitch + m[1]);
     pedir();
   });
 
