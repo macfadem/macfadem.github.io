@@ -246,9 +246,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   </div>
                 </dl>
               </details>
-              {p.links.map((l) => (
-                <a class="tile-link" href={l.href}>{l.label} ↗</a>
-              ))}
+              <div class="tile-links">
+                {p.links.map((l) => (
+                  <a class="tile-link" href={l.href}>{l.label} ↗</a>
+                ))}
+              </div>
             </article>
           ))
         }

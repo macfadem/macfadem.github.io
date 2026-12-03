@@ -572,6 +572,14 @@ h2 {
   padding: 10px 0 2px;
 }
 
+.tile-links {
+  grid-area: link;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  align-items: flex-start;
+}
+
 .tile-link:hover {
   color: var(--red-ink);
 }
