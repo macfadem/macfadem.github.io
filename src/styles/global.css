@@ -226,6 +226,16 @@ h2 {
     'link';
 }
 
+/* Secundário: no fim da lista, com título menor e o selo no tamanho normal. */
+.project.project-compact h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+.project-compact .award-big {
+  padding: 6px 12px 6px 10px;
+  font-size: 14px;
+}
+
 .project-head {
   grid-area: head;
   max-width: 46em;
