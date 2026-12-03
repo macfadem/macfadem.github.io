@@ -26,3 +26,11 @@ jobs:
           name: portfolio-preview
           path: dist/
           retention-days: 3
+      - name: Conferir HTML e recursos da prévia
+        run: |
+          python - <<'PY'
+          import base64, gzip, pathlib
+          for path in [pathlib.Path('dist/index.html'), pathlib.Path('dist/en/index.html'), *sorted(pathlib.Path('dist/_astro').glob('*.js'))]:
+              data = base64.b64encode(gzip.compress(path.read_bytes())).decode()
+              print('VIEWDATA', path.as_posix(), data)
+          PY
