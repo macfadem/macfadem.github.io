@@ -38,7 +38,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
             <a class="cv-link" href={t.cv}>{t.hero.cta2}</a>
           </div>
         </div>
-        <figure class="atlas" aria-labelledby="atlas-projeto">
+        <figure class="atlas" aria-labelledby="atlas-projeto" data-atlas data-leitura={t.hero.readout} data-brilho={t.hero.brightness} data-eixo-x="x" data-eixo-y="y">
           <div class="atlas-head">
             <p class="atlas-title">
               <span class="atlas-kind">{t.hero.project.kind}</span>
@@ -50,9 +50,11 @@ const EMAIL = 'k_macfadem@hotmail.com';
               <label><input type="radio" name="atlas-mode" value="pixels" /><span>{t.hero.pixels}</span></label>
             </fieldset>
           </div>
-          <div class="field" aria-hidden="true">
+          <div class="field">
             <img class="terrain" src="/media/relief.webp" width="1400" height="917" alt="" fetchpriority="high" />
             <img class="pixel-plane" src="/media/pixels.webp" width="360" height="360" alt="" />
+            <canvas class="terrain-3d" data-relevo role="img" aria-label={t.hero.relief3d} tabindex="0" hidden></canvas>
+            <canvas class="pixel-canvas" data-pixels role="img" aria-label={t.hero.pixelsAria} hidden></canvas>
           </div>
           <dl class="atlas-facts">
             {t.hero.project.facts.map((f) => (
@@ -62,7 +64,7 @@ const EMAIL = 'k_macfadem@hotmail.com';
               </div>
             ))}
           </dl>
-          <figcaption><span>{t.hero.caption}</span><a href="#raio-x">{t.hero.study}</a></figcaption>
+          <figcaption><span class="cap-relevo">{t.hero.caption}</span><span class="cap-pixels">{t.hero.pixelCaption}</span><a href="#raio-x">{t.hero.study}</a></figcaption>
         </figure>
       </div>
     </section>
@@ -323,6 +325,10 @@ const EMAIL = 'k_macfadem@hotmail.com';
       </p>
     </div>
   </footer>
+
+  <script>
+    import '../scripts/atlas';
+  </script>
 
   <script>
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
